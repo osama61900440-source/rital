@@ -9851,7 +9851,7 @@ window.__seniyaOpenMarketing=function(__o){
     row.appendChild(chip("📍","ጎግል ማብ","coming_soon","በቅርብ ጊዜ"));
     row.appendChild(chip("🎵","ቲክቶክ",k.status==="connected"?"connected":"coming_soon","በቅርብ ጊዜ"));
     return row}
-  function paintTop(){vn(top);top.appendChild(B("div",{style:{fontWeight:"900",fontSize:"13px",margin:"0 0 4px"}},"የተገናኙ አፖች"));top.appendChild(chipRow())}
+  function paintTop(){vn(top);top.style.display="none"}
   function paintTabs(){vn(tabsEl);[["chat","💬","ቻት"],["drafts","📄","ረቂቆች"],["media","🖼️","ሚዲያ"],["stats","📈","ትንታኔ"],["set","⚙️","ቅንብሮች"]].forEach(function(t){var on=tab===t[0],b=B("button",{type:"button",style:{flex:"1 1 0",minWidth:"0",padding:"7px 2px 6px",border:"none",borderTop:"none",background:"#fff",color:on?"#4f46e5":"#6b7280",fontWeight:on?"800":"600",fontSize:"11px",cursor:"pointer",display:"flex",flexDirection:"column",alignItems:"center",gap:"1px",overflow:"hidden"}},[B("span",{style:{fontSize:"20px",lineHeight:"1.1",display:"flex",alignItems:"center",justifyContent:"center",width:"52px",height:"30px",borderRadius:"999px",background:on?"#eef2ff":"transparent",filter:on?"none":"grayscale(1) opacity(.7)"}},t[1]),B("span",{style:{whiteSpace:"nowrap",overflow:"hidden",textOverflow:"ellipsis",maxWidth:"100%",lineHeight:"1.2"}},t[2])]);b.addEventListener("click",function(){tab=t[0];paintTabs();paintBody();if(tab==="drafts"||tab==="media")loadDrafts(paintBody);if(tab==="stats")loadInsight();if(tab==="set")loadStatus(function(){paintTop();paintBody()})});tabsEl.appendChild(b)})}
   function paintBody(){vn(body);({chat:pChat,drafts:pDrafts,media:pMedia,stats:pStats,set:pSet})[tab]()}
   function draftCard(d,compact){var cd=card(null,"#fff","#e2e8f0");
