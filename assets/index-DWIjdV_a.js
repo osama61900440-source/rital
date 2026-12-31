@@ -9870,7 +9870,7 @@ window.__seniyaOpenMarketing=function(__o){
     cd.appendChild(r);return cd}
   /* ---- ቻት (never blocked by connection state) ---- */
   function pChat(){
-    var box=B("div",{id:"chat-messages",style:{display:"flex",flexDirection:"column",gap:"20px",marginTop:"10px",padding:"16px 20px"}});body.appendChild(box);
+    var box=B("div",{id:"chat-messages",style:{display:"flex",flexDirection:"column",gap:"20px",marginTop:"10px",padding:"16px 20px",flex:"1 1 auto",overflowY:"auto"}});body.appendChild(box);
     chat().forEach(function(m){var b=B("div",{style:{alignSelf:m.me?"flex-end":"flex-start",maxWidth:m.me?"80%":"100%",padding:m.me?"10px 14px":(m.err?"10px 12px":"2px 2px"),borderRadius:m.me?"18px":"12px",background:m.me?"rgba(128,128,128,.16)":(m.err?"#fef2f2":"transparent"),color:m.err?"#b91c1c":"inherit",fontSize:"15px",lineHeight:m.me?"1.65":"1.75",whiteSpace:"pre-wrap",wordBreak:"break-word"}},m.t);
       box.appendChild(b);
       if(!m.me&&m.dids&&m.dids.length){m.dids.forEach(function(id){var d=(ST.drafts||[]).filter(function(x){return x.id===id&&x.status==="pending"})[0];if(d){var cw=B("div",{style:{alignSelf:"stretch"}});cw.appendChild(draftCard(d,!0));box.appendChild(cw)}})}});
@@ -10060,7 +10060,7 @@ window.__seniyaOpenMarketing=function(__o){
       q.appendChild(B("div",{style:{fontWeight:"900",fontSize:"13px"}},"AI ኮታ: "+pc+"% ቀሪ ("+left+"/"+us.limit+" ጥያቄዎች)"));
       q.appendChild(B("div",{style:{height:"8px",background:"#e7e0cf",borderRadius:"4px",marginTop:"8px",overflow:"hidden"}},[B("div",{style:{width:pc+"%",height:"100%",background:pc<15?"#dc2626":"#b88a44"}})]));body.appendChild(q)}
     else body.appendChild(B("div",{style:{fontSize:"12px",color:"#78716c",fontWeight:"700"}},"በመጫን ላይ…"))}
-  Gr((ST.prefs&&ST.prefs.persona==="rital")?"ሪታል":"አብደላ",function(c){c.id="agxRoot";top=B("div",{});body=B("div",{});tabsEl=B("div",{style:{display:"flex",borderTop:"1px solid #eceef3",background:"#fff",position:"relative",zIndex:"5",paddingBottom:"max(36px, calc(env(safe-area-inset-bottom, 0px) + 16px))"}});c.appendChild(top);c.appendChild(body);paintTop();paintTabs();paintBody();
+  Gr((ST.prefs&&ST.prefs.persona==="rital")?"ሪታል":"አብደላ",function(c){c.id="agxRoot";c.style.display="flex";c.style.flexDirection="column";c.style.minHeight="70vh";top=B("div",{});body=B("div",{style:{display:"flex",flexDirection:"column",flex:"1 1 auto",minHeight:"0"}});tabsEl=B("div",{style:{display:"flex",borderTop:"1px solid #eceef3",background:"#fff",position:"relative",zIndex:"5",paddingBottom:"max(36px, calc(env(safe-area-inset-bottom, 0px) + 16px))"}});c.appendChild(top);c.appendChild(body);paintTop();paintTabs();paintBody();
     loadStatus(function(){paintTop();paintBody();loadDrafts(function(){paintBody()})})},function(){return tabsEl},!0,{fromSidebar:!(!__o||!__o.fromSidebar)})};
 
 window.__seniyaOnlineHdrBtns=function(){var w=B("div",{style:{display:"flex",gap:"6px",alignItems:"center",marginInlineStart:"auto"}});
