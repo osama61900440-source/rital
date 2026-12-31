@@ -13971,8 +13971,8 @@ var main=B("button",{type:"button",style:{flex:"1",textAlign:"left",background:"
 main.addEventListener("click",function(){close();bkMSOpen2(s,r)});
 var pl=B("button",{type:"button",title:"ኦንላይን ሱቅ ፍጠር",style:{width:"36px",height:"36px",borderRadius:"50%",border:"none",background:"#2563eb",color:"#fff",fontSize:"22px",fontWeight:"900",lineHeight:"1",cursor:"pointer",flexShrink:"0"}},"+");pl.addEventListener("click",function(e){e.stopPropagation();close();osStartOnlineFor(s.id)});
 row.appendChild(main);row.appendChild(pl);panel.appendChild(row)});
-var __rs=B("button",{type:"button",class:"btn btn-outline",style:{width:"100%",marginTop:"4px",fontWeight:"800"}},"☁️ ሱቅን ከደመና መልስ");__rs.addEventListener("click",function(){close();ne("⏳ ከደመና በማንበብ ላይ…");window.__seniyaCloudRestore(!0).then(osCloudRestoreSheet)});panel.appendChild(__rs);
-var add=B("button",{type:"button",class:"btn btn-primary",style:{width:"100%",marginTop:"4px",fontWeight:"900"}},"➕ አዲስ ሱቅ ጨምር");add.addEventListener("click",function(){close();window.__seniyaNewStoreChoice(function(){bkMSNameSheet("➕ ፊዚካል ሱቅ ጨምር","",function(v){bkMSCreate(v,function(id){bkMSSwitch(id)})})})});panel.appendChild(add);
+var __rs=B("button",{type:"button",class:"btn btn-outline",style:{width:"100%",marginTop:"4px",fontWeight:"800"}},"☁️ ሱቅን ከደመና መልስ");__rs.addEventListener("click",function(){close();ne("⏳ ከደመና በማንበብ ላይ…");window.__seniyaCloudRestore(!0).then(osCloudRestoreSheet)});
+var add=B("button",{type:"button",class:"btn btn-primary",style:{width:"100%",marginTop:"4px",fontWeight:"900"}},"➕ አዲስ ሱቅ ጨምር");add.addEventListener("click",function(){close();window.__seniyaNewStoreChoice(function(){bkMSNameSheet("➕ ፊዚካል ሱቅ ጨምር","",function(v){bkMSCreate(v,function(id){bkMSSwitch(id)})})})});
 app.appendChild(back);app.appendChild(panel)}
 function bkMSHeader(){try{if(bkMSEmp()||!bkMSLoad())return B("h1",{style:{flex:1}},"የሱቅ መቆጣጠሪያ ሲስተም");var r=bkMSLoad(),cur=bkMSCur(),s=r.stores.find(function(x){return x.id===cur})||r.stores[0],extra=!s.primary;
 var btn=B("button",{type:"button",style:{display:"flex",alignItems:"center",gap:"6px",maxWidth:"100%",background:extra?"#fef3c7":"transparent",border:"none",borderRadius:"10px",padding:"4px 8px",font:"inherit",fontWeight:"800",color:"inherit",cursor:"pointer"}},[B("span",{style:{overflow:"hidden",textOverflow:"ellipsis",whiteSpace:"nowrap"}},(s.kind==="online"?"🌐 ":"🏪 ")+(s.name||"ዋና ሱቅ")),B("span",{style:{fontSize:"12px"}},"▾")]);btn.addEventListener("click",bkMSOpen);return B("h1",{style:{flex:1,minWidth:0}},[btn])}catch(e){return B("h1",{style:{flex:1}},"የሱቅ መቆጣጠሪያ ሲስተም")}}
@@ -14587,14 +14587,14 @@ function Ayt(r){var t=K.data,e=Gm(t),n=(Array.isArray(e.categoryBalances)?e.cate
   try{
     if(!sale){return}
     var pr=(data&&data.profile)||{},rec=null;try{rec=osCurRec()}catch(e){}
-    var shop=String((rec&&rec.name)||pr.shopName||pr.businessName||pr.name||"ሱቅ"),label=String(pr.category||pr.businessType||(bkMSOnlineEntry()?"ኦንላይን ሱቅ":"የችርቻሮ ሱቅ")),
+    var shop=String(pr.shopName||pr.businessName||(rec&&rec.name)||pr.name||"ሱቅ"),label=String(pr.category||pr.businessType||(bkMSOnlineEntry()?"ኦንላይን ሱቅ":"የችርቻሮ ሱቅ")),
       logo=(rec&&(rec.logo||rec.logoUrl))||pr.logo||pr.logoUrl||pr.shopLogo||"",
       seller=String(sale.cashierName||sale.staffName||sale.createdByName||sale.sellerName||(typeof K!=="undefined"&&K.user&&(K.user.name||K.user.fullName))||pr.ownerName||"").slice(0,40),
       items=(Array.isArray(sale.items)&&sale.items.length?sale.items:[{name:sale.itemName,qty:sale.qty,unitPriceCents:sale.unitPriceCents,totalCents:sale.totalCents}]);
     var pm={cash:"በጥሬ ገንዘብ",bank:"በባንክ"+(sale.bankName?" ("+sale.bankName+")":""),credit:"በዱቤ"}[sale.paymentMethod]||String(sale.paymentMethod||"");
     var when=sale.createdAt?new Date(sale.createdAt):new Date(),dt=when.toLocaleDateString("en-GB")+" "+when.toLocaleTimeString("en-GB",{hour:"2-digit",minute:"2-digit"});
     function draw(img){
-      var W=540,S=2,pad=28,rowH=46,top=img?176:154,H=top+60+items.length*rowH+210,cv=document.createElement("canvas");cv.width=W*S;cv.height=H*S;var g=cv.getContext("2d");g.scale(S,S);
+      var W=420,S=2,pad=24,rowH=46,top=img?176:154,H=top+60+items.length*rowH+210,cv=document.createElement("canvas");cv.width=W*S;cv.height=H*S;var g=cv.getContext("2d");g.scale(S,S);
       var F='"Noto Sans Ethiopic","Nyala","Abyssinica SIL",system-ui,sans-serif';
       g.fillStyle="#fff";g.fillRect(0,0,W,H);g.fillStyle="#0f766e";g.fillRect(0,0,W,8);
       function tx(t,x,y,sz,wt,col,al,mw){g.font=(wt||"600")+" "+sz+"px "+F;g.fillStyle=col||"#111827";g.textAlign=al||"left";t=String(t==null?"":t);if(mw){while(t.length>1&&g.measureText(t).width>mw)t=t.slice(0,-1);}g.fillText(t,x,y)}
@@ -14622,7 +14622,7 @@ function Ayt(r){var t=K.data,e=Gm(t),n=(Array.isArray(e.categoryBalances)?e.cate
 function showReceiptPng(blob,orderId,toast){
   var url=URL.createObjectURL(blob),fname="receipt-"+String(orderId).replace(/[^\w-]/g,"")+".png";
   Gr("🧾 ደረሰኝ",function(c,close){
-    c.appendChild(B("img",{src:url,alt:"ደረሰኝ",style:{width:"100%",borderRadius:"12px",border:"1px solid #e5e7eb"}}));
+    c.appendChild(B("img",{src:url,alt:"ደረሰኝ",style:{width:"100%",maxWidth:"340px",display:"block",margin:"0 auto",borderRadius:"16px",border:"1px solid #e5e7eb",boxShadow:"0 8px 24px rgba(0,0,0,.12)"}}));
     c.appendChild(B("div",{style:{fontSize:"11.5px",color:"#64748b",fontWeight:"700",margin:"8px 0 4px",textAlign:"center"}},"ማውረድ ካልሰራ ምስሉን ተጭነው ይያዙና «ምስል አስቀምጥ» ይምረጡ።"));
     var row=B("div",{style:{display:"flex",gap:"8px",marginTop:"6px"}});
     var dl=B("button",{type:"button",class:"btn btn-primary",style:{flex:"1",fontWeight:"900"}},"⬇️ PNG አውርድ"),sh=B("button",{type:"button",class:"btn btn-outline",style:{flex:"1",fontWeight:"900"}},"📤 PNG አጋራ");
