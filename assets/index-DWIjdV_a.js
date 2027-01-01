@@ -13981,7 +13981,7 @@ var main=B("button",{type:"button",style:{flex:"1",textAlign:"left",background:"
 main.addEventListener("click",function(){close();bkMSOpen2(s,r)});
 var pl=B("button",{type:"button",title:"ኦንላይን ሱቅ ፍጠር",style:{width:"36px",height:"36px",borderRadius:"50%",border:"none",background:"#2563eb",color:"#fff",fontSize:"22px",fontWeight:"900",lineHeight:"1",cursor:"pointer",flexShrink:"0"}},"+");pl.addEventListener("click",function(e){e.stopPropagation();close();osStartOnlineFor(s.id)});
 row.appendChild(main);row.appendChild(pl);panel.appendChild(row)});
-var __rs=B("button",{type:"button",class:"btn btn-outline",style:{width:"100%",marginTop:"4px",fontWeight:"800"}},"☁️ ሱቅን ከደመና መልስ");__rs.addEventListener("click",function(){close();ne("⏳ ከደመና በማንበብ ላይ…");window.__seniyaCloudRestore(!0).then(osCloudRestoreSheet)});
+var __rs=B("button",{type:"button",class:"btn btn-outline",style:{width:"100%",marginTop:"4px",fontWeight:"800"}},"");__rs.addEventListener("click",function(){close();ne("⏳ ከደመና በማንበብ ላይ…");window.__seniyaCloudRestore(!0).then(osCloudRestoreSheet)});
 var add=B("button",{type:"button",class:"btn btn-primary",style:{width:"100%",marginTop:"4px",fontWeight:"900"}},"➕ አዲስ ሱቅ ጨምር");add.addEventListener("click",function(){close();window.__seniyaNewStoreChoice(function(){bkMSNameSheet("➕ ፊዚካል ሱቅ ጨምር","",function(v){bkMSCreate(v,function(id){bkMSSwitch(id)})})})});
 app.appendChild(back);app.appendChild(panel)}
 function bkMSHeader(){try{if(bkMSEmp()||!bkMSLoad())return B("h1",{style:{flex:1}},"የሱቅ መቆጣጠሪያ ሲስተም");var r=bkMSLoad(),cur=bkMSCur(),s=r.stores.find(function(x){return x.id===cur})||r.stores[0],extra=!s.primary;
