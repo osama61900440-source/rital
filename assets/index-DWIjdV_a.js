@@ -9022,7 +9022,7 @@ window.__seniyaCloudRestore=async function(manual){
     if(changed){try{Mr()}catch(e){}if(!manual)seniyaStoreToast("✓ ሱቅዎ ከደመና ተመልሷል")}
   }catch(e){rep.errs.push("ያልተጠበቀ፦ "+osErrOf(e))}finally{window.__crBusy=!1}
   return rep};
-window.__seniyaCloudRestoreItem=function(after){var b=B("button",{class:"canva-set-item"},[B("div",{class:"canva-set-left"},[B("span",{class:"icon"},"☁️"),B("span",{style:{display:"flex",flexDirection:"column",alignItems:"flex-start"}},[B("span",{},"ሱቅን ከደመና መልስ"),B("span",{style:{fontSize:"11px",color:"#64748b",fontWeight:"500"}},"ማንበብ ብቻ — ምንም አይጻፍም ወይም አይሰረዝም")])]),B("span",{style:{color:"#94a3b8",fontSize:"16px"}},"›")]);
+window.__seniyaCloudRestoreItem=function(after){var b=B("button",{class:"canva-set-item"},[B("div",{class:"canva-set-left"},[B("span",{class:"icon"},"☁️"),B("span",{style:{display:"flex",flexDirection:"column",alignItems:"flex-start"}},[B("span",{},""),B("span",{style:{fontSize:"11px",color:"#64748b",fontWeight:"500"}},"ማንበብ ብቻ — ምንም አይጻፍም ወይም አይሰረዝም")])]),B("span",{style:{color:"#94a3b8",fontSize:"16px"}},"›")]);
   b.addEventListener("click",function(){if(after)after();ne("⏳ ከደመና በማንበብ ላይ…");window.__seniyaCloudRestore(!0).then(osCloudRestoreSheet)});return b};
 function osPublicProfile(o,deleted){
   var s=o.social||{};
