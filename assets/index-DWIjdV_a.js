@@ -9952,7 +9952,16 @@ window.__seniyaOpenMarketing=function(__o){
     body.appendChild(B("div",{style:{fontSize:"12px",opacity:".65",fontWeight:"700",marginBottom:"12px"}},"በቀን አንድ የተቀናቃኝ መረጃ — ከነፃ ምንጭ፣ ከምንጭ ስምና ቀን ጋር"));
     var card=B("div",{style:{border:"1px solid rgba(128,128,128,.3)",borderRadius:"18px",padding:"16px",marginBottom:"12px"}});
     card.appendChild(B("div",{style:{fontWeight:"900",fontSize:"14px",marginBottom:"6px"}},"የዛሬ የተቀናቃኝ መረጃ"));
-    card.appendChild(B("div",{style:{fontSize:"13px",lineHeight:"1.7",opacity:".85"}},"እስካሁን የተረጋገጠ መረጃ አልተገኘም። መረጃ ሲሰበሰብ እዚህ ይታያል — ምንጩ፣ አገናኙና የተረጋገጠበት ቀን ጋር።"));
+    var compBody=B("div",{style:{fontSize:"13px",lineHeight:"1.7",opacity:".85"}},"እየተጫነ ነው...");card.appendChild(compBody);
+    fetch("https://seniya-5qxu.onrender.com/api/competitor/daily").then(function(r){return r.json()}).then(function(j){
+      var it=j&&j.item;
+      if(it&&it.title&&!/just a moment/i.test(it.title)){
+        compBody.textContent="";
+        compBody.appendChild(B("div",{style:{fontWeight:"800"}},it.title));
+        compBody.appendChild(B("div",{style:{marginTop:"6px",fontSize:"12px",opacity:".75"}},"ምንጭ፦ "+(it.sourceName||"")+" · "+(it.verifiedDate||"")));
+        if(it.sourceLink){var a=B("a",{href:it.sourceLink,target:"_blank",rel:"noopener",style:{display:"inline-block",marginTop:"6px",color:"#0a7a42",fontWeight:"800",fontSize:"12px"}},"ምንጩን ክፈት");compBody.appendChild(a)}
+      }else{compBody.textContent="እስካሁን የተረጋገጠ መረጃ አልተገኘም። መረጃ ሲሰበሰብ እዚህ ይታያል — ምንጩ፣ አገናኙና የተረጋገጠበት ቀን ጋር።"}
+    }).catch(function(){compBody.textContent="መረጃውን መጫን አልተቻለም። ኢንተርኔትዎን ፈትሸው እንደገና ይሞክሩ።"});
     var row=B("div",{style:{display:"flex",gap:"18px",marginTop:"14px"}});
     [["👍","ላይክ"],["💬","ኮሜንት"]].forEach(function(o){var b=B("button",{type:"button","aria-label":o[1],style:{background:"transparent",border:"none",fontSize:"22px",cursor:"pointer",opacity:".8"}},o[0]);b.addEventListener("click",function(){b.style.opacity=b.style.opacity==="1"?".8":"1";b.style.transform=b.style.transform?"":"scale(1.2)"});row.appendChild(b)});
     card.appendChild(row);body.appendChild(card);
