@@ -9928,7 +9928,7 @@ window.__seniyaOpenMarketing=function(__o){
     recBtn=ib2("🎤","ድምፅ",onVoice);
     var row,toolL,toolR,__blurT=0;
     function syncBtns(){var txt=!!String(ta.value||"").trim(),has=txt||ST.att.length>0,foc=document.activeElement===ta,ex=txt||foc||window.__agxKbOpen;
-      sb.style.background=has?"#111827":"#e5e7eb";sb.style.color=has?"#fff":"#6b7280";recBtn.style.display="flex";
+      sb.style.background=has?"#111827":"#e5e7eb";sb.style.color=has?"#fff":"#6b7280";recBtn.style.display=has?"none":"flex";sb.style.display=has?"flex":"none";
       if(row){var g=row.style;g.borderRadius=ex?"22px":"26px";g.background="rgba(128,128,128,.14)";g.border="1px solid rgba(128,128,128,.35)";g.boxShadow="none";g.padding=ex?"10px 12px 6px":"6px 10px";g.alignItems=ex?"end":"center";g.gridTemplateAreas=ex?'"input input input" "left . right"':'"left input right"';
         ta.style.textAlign=ex?"start":"center";ta.style.whiteSpace=ex?"pre-wrap":"nowrap";ta.style.overflowY=ex?"auto":"hidden";ta.style.padding=ex?"2px 4px 6px":"7px 6px";
         if(ex){ta.style.height="auto";ta.style.height=Math.min(Math.max(ta.scrollHeight,38),130)+"px"}else ta.style.height="36px"}}
@@ -9936,7 +9936,11 @@ window.__seniyaOpenMarketing=function(__o){
     ta.addEventListener("input",syncBtns);var __pa=paintAtt;paintAtt=function(){__pa();syncBtns()};
     row=B("div",{id:"composer-card",style:{display:"grid",gridTemplateColumns:"auto minmax(0,1fr) auto",gridTemplateAreas:'"left input right"',alignItems:"center",gap:"6px 8px",padding:"6px 10px",border:"1px solid rgba(128,128,128,.35)",borderRadius:"26px",background:"rgba(128,128,128,.14)",boxShadow:"none",transition:"border-color .2s,box-shadow .2s,background-color .2s,border-radius .2s"}});
     toolL=B("div",{style:{gridArea:"left",display:"flex",alignItems:"center",gap:"4px",flexShrink:"0"}});toolR=B("div",{style:{gridArea:"right",display:"flex",alignItems:"center",gap:"4px",flexShrink:"0"}});
-    toolL.appendChild(ib2("📎","ፋይል",onFile));toolL.appendChild(ib2("📷","ፎቶ",onPhoto));toolR.appendChild(recBtn);toolR.appendChild(sb);
+    var __plus=B("button",{type:"button","aria-label":"ጨምር",style:{width:"40px",height:"40px",borderRadius:"50%",border:"none",background:"transparent",color:"inherit",fontSize:"26px",cursor:"pointer",display:"flex",alignItems:"center",justifyContent:"center"}},"+");
+    var __menu=B("div",{style:{display:"none",position:"absolute",left:"12px",bottom:"76px",background:"rgba(40,40,40,.97)",borderRadius:"16px",padding:"8px",zIndex:"9",boxShadow:"0 10px 30px rgba(0,0,0,.35)"}});
+    [["📷 ፎቶ አንሳ",function(){pickFile("image/*",function(f){})}],["🖼️ ፎቶ አስገባ",onPhoto],["📎 ፋይል አስገባ",onFile]].forEach(function(o){var mb=B("button",{type:"button",style:{display:"block",width:"100%",textAlign:"left",background:"transparent",border:"none",color:"#fff",fontSize:"15px",fontWeight:"700",padding:"10px 14px",cursor:"pointer"}},o[0]);mb.addEventListener("click",function(){__menu.style.display="none";o[1]()});__menu.appendChild(mb)});
+    __plus.addEventListener("click",function(){__menu.style.display=__menu.style.display==="none"?"block":"none"});
+    toolL.appendChild(__plus);toolR.appendChild(recBtn);toolR.appendChild(sb);setTimeout(function(){try{row.parentElement.style.position="relative";row.parentElement.appendChild(__menu)}catch(e){}},0);
     ta.style.gridArea="input";ta.style.width="100%";ta.style.minWidth="0";ta.style.flex="";ta.style.background="transparent";ta.style.height="36px";ta.style.padding="7px 6px";ta.style.textAlign="center";ta.style.whiteSpace="nowrap";ta.style.overflowY="hidden";ta.style.maxHeight="130px";
     row.appendChild(toolL);row.appendChild(ta);row.appendChild(toolR);paintAtt();syncBtns();
     var cmp=B("div",{"data-agx-cmp":"1",style:{position:"sticky",bottom:"0",background:"transparent",borderTop:"none",padding:"8px 12px",zIndex:"2",flexShrink:"0"}});var qk=B("div",{style:{display:"flex",gap:"6px",overflowX:"auto",padding:"0 0 6px",WebkitOverflowScrolling:"touch"}});
