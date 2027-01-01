@@ -9947,10 +9947,16 @@ window.__seniyaOpenMarketing=function(__o){
     [["💰 ዛሬ ምን ላድርግ","daily","ዛሬ ምን ላድርግ? ከሱቄ ዳታ ተነስተህ ንገረኝ።"],["📅 የሳምንት እቅድ","plan","ለዚህ ሳምንት የማርኬቲንግ እቅድ አዘጋጅልኝ።"],["💬 የኮሜንት መልሶች","replies","ለቅርብ ኮሜንቶች የመልስ ሀሳብ ስጠኝ።"],["🛠 እገዛ / ችግር","support","እገዛ ወይም ችግር ማሳወቅ እፈልጋለሁ።"]].forEach(function(q){var on=ST.mode===q[1],b=B("button",{type:"button",style:{flexShrink:"0",whiteSpace:"nowrap",border:"1px solid "+(on?"#b88a44":"#e3d8bd"),background:on?"#f6efe0":"#fff",borderRadius:"16px",padding:"6px 11px",fontSize:"12px",fontWeight:"800",cursor:"pointer",color:"#44403c"}},(on?"✔ ":"")+q[0]);
       b.addEventListener("click",function(){if(ST.busy)return;if(q[1]==="support"){if(on){ST.mode="";paintBody();return}ST.mode="support"}else ST.mode="";ST.oneMode=q[1]==="support"?"support":q[1];ta.value=q[2];go()});qk.appendChild(b)});
     cmp.appendChild(chips);cmp.appendChild(row);body.appendChild(B("div",{style:{height:"6px"}}));body.appendChild(cmp);toEnd()}
-  function pDrafts(){var l=ST.drafts||[];body.appendChild(B("div",{style:{fontWeight:"900",fontSize:"14px",margin:"8px 0 2px"}},"📄 ረቂቆች ("+l.length+")"));
-    if(!tgReady())body.appendChild(B("div",{style:{fontSize:"11.5px",color:"#92400e",fontWeight:"700",margin:"2px 0 6px"}},"ረቂቅ ማዘጋጀት ያለ ግንኙነት ይሠራል፤ ለመለጠፍ ግን መድረኩን ያገናኙ (ቅንብሮች)።"));
-    if(!l.length)body.appendChild(B("div",{style:{padding:"20px",textAlign:"center",color:"#94a3b8",fontWeight:"700",fontSize:"13px"}},"ረቂቅ የለም — በ«ቻት» ይጠይቁ"));
-    l.forEach(function(d){body.appendChild(draftCard(d,!1))})}
+  function pDrafts(){
+    body.appendChild(B("div",{style:{fontWeight:"900",fontSize:"16px",margin:"10px 0 4px"}},"የተቀናቃኝ ማጣሪያ"));
+    body.appendChild(B("div",{style:{fontSize:"12px",opacity:".65",fontWeight:"700",marginBottom:"12px"}},"በቀን አንድ የተቀናቃኝ መረጃ — ከነፃ ምንጭ፣ ከምንጭ ስምና ቀን ጋር"));
+    var card=B("div",{style:{border:"1px solid rgba(128,128,128,.3)",borderRadius:"18px",padding:"16px",marginBottom:"12px"}});
+    card.appendChild(B("div",{style:{fontWeight:"900",fontSize:"14px",marginBottom:"6px"}},"የዛሬ የተቀናቃኝ መረጃ"));
+    card.appendChild(B("div",{style:{fontSize:"13px",lineHeight:"1.7",opacity:".85"}},"እስካሁን የተረጋገጠ መረጃ አልተገኘም። መረጃ ሲሰበሰብ እዚህ ይታያል — ምንጩ፣ አገናኙና የተረጋገጠበት ቀን ጋር።"));
+    var row=B("div",{style:{display:"flex",gap:"18px",marginTop:"14px"}});
+    [["👍","ላይክ"],["💬","ኮሜንት"]].forEach(function(o){var b=B("button",{type:"button","aria-label":o[1],style:{background:"transparent",border:"none",fontSize:"22px",cursor:"pointer",opacity:".8"}},o[0]);b.addEventListener("click",function(){b.style.opacity=b.style.opacity==="1"?".8":"1";b.style.transform=b.style.transform?"":"scale(1.2)"});row.appendChild(b)});
+    card.appendChild(row);body.appendChild(card);
+    var l=ST.drafts||[];if(l.length){body.appendChild(B("div",{style:{fontWeight:"900",fontSize:"13px",margin:"14px 0 4px"}},"ረቂቆች ("+l.length+")"));l.forEach(function(d){body.appendChild(draftCard(d,!1))})}}
   function pMedia(){
     body.appendChild(card([B("div",{style:{fontWeight:"900",fontSize:"13px"}},"🎬 ቪዲዮ ለማያያዝ"),B("div",{style:{fontSize:"12.5px",marginTop:"4px",lineHeight:"1.6"}},"ቪዲዮውን ለእርስዎ ቦት ይላኩ — ከቅርብ ረቂቁ ጋር በራሱ ይያያዛል። ቪዲዮው በቴሌግራም ላይ ይቀመጣል፤ እዚህ አይጫንም።")],"#f0f9ff","#bae6fd"));
     var l=(ST.drafts||[]).filter(function(d){return d.imageUrl||d.hasVideo});if(!l.length)body.appendChild(B("div",{style:{padding:"18px",textAlign:"center",color:"#94a3b8",fontWeight:"700",fontSize:"13px"}},"ገና ሚዲያ ያለው ረቂቅ የለም"));
